@@ -1,6 +1,53 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: dark;
+}
+
+html, body {
+  background: #0a0b0d;
+}
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+/* Typography tweaks */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Flash animation on updates */
+@keyframes flashPulse {
+  0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.0); background-color: transparent; }
+  30% { box-shadow: 0 0 0 2px rgba(255,255,255,0.04); background-color: rgba(255,255,255,0.04); }
+  100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.0); background-color: transparent; }
+}
+
+.animate-flash {
+  animation: flashPulse 300ms ease-out;
+}
+
+@keyframes flashBuy {
+  0% { background-color: rgba(16,185,129,0.0); }
+  30% { background-color: rgba(16,185,129,0.15); }
+  100% { background-color: rgba(16,185,129,0.0); }
+}
+
+.flash-buy { animation: flashBuy 350ms ease-out; }
+
+@keyframes flashSell {
+  0% { background-color: rgba(244,63,94,0.0); }
+  30% { background-color: rgba(244,63,94,0.18); }
+  100% { background-color: rgba(244,63,94,0.0); }
+}
+
+.flash-sell { animation: flashSell 350ms ease-out; }
+
+/* Scrollbar subtle */
+*::-webkit-scrollbar { height: 8px; width: 8px; }
+*::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 999px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+
+:root {
   --background: #ffffff;
   --foreground: #171717;
 }
@@ -23,4 +70,75 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Micro interactions: global 120ms ease for buttons/links */
+button, a, [role="button"] {
+  transition: opacity 120ms ease, background-color 120ms ease, border-color 120ms ease, color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+}
+button:hover, a:hover, [role="button"]:hover { opacity: 0.92; }
+button:active, a:active, [role="button"]:active { opacity: 0.8; }
+
+/* Accessible focus ring */
+*:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(59,130,246,0.35); /* blue-500/35 */
+}
+
+/* Tighter headings */
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
+
+/* Compact spacing helpers */
+.space-tight > * + * { margin-top: 0.375rem; }
+.grid-tight { gap: 0.5rem; }
+
+/* Numeric helper */
+.num { font-variant-numeric: tabular-nums; }
+
+/* Edge fade for scroll containers (top/bottom) */
+.edge-fade-y {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 12px, black calc(100% - 12px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 12px, black calc(100% - 12px), transparent);
+}
+
+/* Reduced motion accessibility: disable flash animations */
+@media (prefers-reduced-motion: reduce) {
+  .animate-flash, .flash-buy, .flash-sell { animation: none !important; }
+}
+
+/* Ghost icon button for chrome actions */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.75rem; /* 28px */
+  width: 1.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.00);
+  color: rgba(255,255,255,0.60);
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.85); }
+.btn-ghost:active { background: rgba(255,255,255,0.09); }
+
+/* Quiet input for dark chrome */
+.input-quiet {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  color: rgba(255,255,255,0.85);
+}
+.input-quiet::placeholder { color: rgba(255,255,255,0.40); }
+.input-quiet:focus { outline: none; border-color: rgba(255,255,255,0.20); }
+
+/* Neutral chip */
+.chip {
+  font-size: 10px;
+  line-height: 1;
+  padding: 0.25rem 0.375rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.60);
 }
